@@ -8,24 +8,15 @@ public class Main {
         String greeting;
 
         if (args.length > 0) {
-            StringBuilder nameBuilder = new StringBuilder();
-
-            // Append each name followed by ", "
-            for (String name : args) {
-                nameBuilder.append(name).append(", ");
-            }
-
-            // Remove the trailing ", " using substring
-            if (nameBuilder.length() > 0) {
-                nameBuilder.setLength(nameBuilder.length() - 2);
-                // Alternative: nameBuilder.substring(0, nameBuilder.length() - 2)
-            }
-
-            greeting = "Hello, " + nameBuilder.toString() + "!";
+            // Use String.join() to concatenate names with ", " delimiter
+            String names = String.join(", ", args);
+            greeting = "Hello, " + names + "!";
         } else {
+            // Default case when no arguments are provided
             greeting = "Hello, World!";
         }
 
         System.out.println(greeting);
     }
 }
+
