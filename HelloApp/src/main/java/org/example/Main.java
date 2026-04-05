@@ -8,26 +8,24 @@ public class Main {
         String greeting;
 
         if (args.length > 0) {
-            // Use StringBuilder to build the list of names
             StringBuilder nameBuilder = new StringBuilder();
-            int count = 0;
 
-            // Enhanced for loop to iterate through arguments
+            // Append each name followed by ", "
             for (String name : args) {
-                nameBuilder.append(name);
-                count++;
-                if (count < args.length) {
-                    nameBuilder.append(", ");
-                }
+                nameBuilder.append(name).append(", ");
+            }
+
+            // Remove the trailing ", " using substring
+            if (nameBuilder.length() > 0) {
+                nameBuilder.setLength(nameBuilder.length() - 2);
+                // Alternative: nameBuilder.substring(0, nameBuilder.length() - 2)
             }
 
             greeting = "Hello, " + nameBuilder.toString() + "!";
         } else {
-            // Default case when no arguments are provided
             greeting = "Hello, World!";
         }
 
-        // Display the greeting
         System.out.println(greeting);
     }
 }
